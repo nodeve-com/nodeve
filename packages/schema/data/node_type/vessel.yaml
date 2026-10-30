@@ -11,4 +11,4 @@ facet:
   loading: { cardinality: many }
   geofence_visit: { cardinality: many }
   # what it is doing now — one row per set it declares
-  state: { cardinality: many, state_sets: [ nav-status ] }
+  state: { cardinality: many, state_set_binding: { nav-status: {} } }

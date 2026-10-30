@@ -51,9 +51,9 @@ classes:
   # (product, network_interface). `facet` is the target table; it defaults to
   # the relation name, so only a role that renames its target states it.
   # `feature_type` is the sub-discriminator a feature_of_interest relation binds
-  # (which feature definition fills the socket); `state_sets` is the same
-  # contract for a `state` relation, a list because one node holds one value
-  # from EACH set it declares. A type that composes no exclusive table
+  # (which feature definition fills the socket); `state_set_bindings` is the same
+  # contract for a `state` relation, many because one node holds one value from
+  # EACH set it declares. A type that composes no exclusive table
   # (registry, organization) has none.
   Facet:
     title: Facet
@@ -63,7 +63,7 @@ classes:
       keyed_by: relation
       # unauthored `facet` (the target table) defaults to the relation name
       key_default: facet
-    slots: [ node, relation, facet, cardinality, required, feature_type, state_sets ]
+    slots: [ node, relation, facet, cardinality, required, feature_type, state_set_bindings ]
 
   # The quantity master list AS ROWS — bulk-loaded from QUDT (grimoire's
   # concepts/enumeration/quantity_kind), never hand-extended. Was an enum; an

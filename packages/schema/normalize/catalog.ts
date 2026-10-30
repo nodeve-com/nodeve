@@ -13,6 +13,7 @@ import { dirents, exists, readYaml } from '../src/io.ts';
 import type { Bundle, TableRow } from '../src/load.ts';
 import { classByName, classByTable, slotByName } from './model.ts';
 import { normalize, normalizeDoc, nodeAttrMap, type Row } from './normalize.ts';
+import { PARKED_TABLE } from './parked.ts';
 import { projectProperties } from './properties.ts';
 import { stateSetDocs } from './state-sets.ts';
 import { normalizeDevice } from './tree.ts';
@@ -20,7 +21,11 @@ import { normalizeDevice } from './tree.ts';
 /** the schema-projected state-set row-set — the marked enums, each taking the
  * authored path so its nodes, ordinals, Content, and refs mint the one way */
 const stateSets = (): TableRow[] =>
-	stateSetDocs().map(({ slug, doc }) => assemble(normalizeDoc('state_set', slug, doc)) as TableRow);
+	stateSetDocs().map(({ slug, doc }) => {
+		const row = assemble(normalizeDoc('state_set', slug, doc));
+		liftContent(row); // an option's Content sits a level down
+		return row as TableRow;
+	});
 
 /** the schema-projected Property row-set, feeding this pass's accumulators */
 function properties(): TableRow[] {
@@ -265,7 +270,8 @@ export function buildCatalog(root: string, { schemaRows = false } = {}): Bundle 
 		}
 		const dir = classByName[range]?.annotations?.sql_table;
 		if (!dir) throw new Error(`Catalog.${slot}: range ${range} has no sql_table annotation`);
-		if (dir === DEVICE_DIR)
+		if (dir === PARKED_TABLE) bundle[slot] = [];
+		else if (dir === DEVICE_DIR)
 			bundle[slot] = devices.subjectNodes; // thin markers
 		else if (devices.rowsByTable[dir])
 			bundle[slot] = devices.rowsByTable[dir]; // device-only facet

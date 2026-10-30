@@ -25,7 +25,7 @@ classes:
       keyed_by: slug
     description: >-
       A programmable unit within a product — what runs firmware and what a version answers for. One row per unit, so a box reporting three versions carries three rows rather than three columns.
-    slots: [ node, firmware, firmware_legacy ]
+    slots: [ node, firmware ]
 slots:
   firmware:
     title: Firmware version

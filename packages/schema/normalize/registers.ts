@@ -6,6 +6,7 @@ import { abs, isDir, readYaml, yamlNames, type Doc } from '../src/io.ts';
 import { expandValuedRange } from '../src/valued-range-expand.ts';
 import type { ValuedRange } from '../gen/schema.ts';
 import { classByName, expandFk, fkTable, seg, SLUG } from './model.ts';
+import { parkDecode } from './parked.ts';
 import type { ValueContracts } from './values.ts';
 
 export type { Doc };
@@ -31,10 +32,10 @@ export const loadDir = (dir: string): Record<string, Doc> =>
  * maps deep-merge, lists concatenate, a scalar authored twice is a collision.
  * The directory name is the slug, exactly as a filename would be. */
 export function loadDoc(path: string): Doc {
-	if (!isDir(path)) return readYaml(path) as Doc;
+	if (!isDir(path)) return parkDecode(readYaml(path) as Doc);
 	const merged: Doc = {};
 	for (const f of yamlNames(path)) mergeDoc(merged, readYaml(`${path}/${f}`) as Doc, f);
-	return merged;
+	return parkDecode(merged);
 }
 
 function mergeDoc(into: Doc, add: Doc, trail: string) {

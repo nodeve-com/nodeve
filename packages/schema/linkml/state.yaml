@@ -18,6 +18,16 @@ classes:
     description: A named vocabulary of the states a subject can be in — its options are its children.
     slots: [ node, state_options ]
 
+  # One row per facet × state set — the sibling of VariableBinding: which sets
+  # a `state` relation may hold a value from.
+  StateSetBinding:
+    title: State set binding
+    annotations:
+      sql_table: state_set_binding
+      # authored form: a map keyed by this slot (state_set_binding: {nav-status: {}})
+      keyed_by: state_set
+    slots: [ node, state_set ]
+
   # One admissible value of one state set. The set is this node's parent, so
   # the option's own node id identifies it globally: a state row FKs it in one
   # column and cannot name a value from the wrong set.
@@ -64,10 +74,11 @@ slots:
     exact_mappings: [ skos:ConceptScheme ]
     description: 'FK — the named vocabulary this row states a value from; the option''s parent, carried so one-state-per-set is a key the database enforces'
     annotations: { camel: stateSet }
-  state_sets:
-    range: StateSet
+  state_set_bindings:
+    range: StateSetBinding
     multivalued: true
-    title: State sets
+    inlined_as_list: true
+    title: State set bindings
     exact_mappings: [ skos:inScheme ]
-    description: 'FK — the state vocabularies a node type may hold a value from; the socket contract for a `state` facet, the way `feature_type` is one for a feature'
-    annotations: { camel: stateSets }
+    description: 'one row per facet × state set — the state vocabularies a node type may hold a value from; the socket contract for a `state` facet, the way `feature_type` is one for a feature'
+    annotations: { camel: stateSetBindings }
