@@ -108,10 +108,14 @@ regen with \`nodeve-build-lib-names\`.`,
 
 	run(gate) {
 		const { root, cfg } = gate;
-		// A repo opts into this gate by listing `libs`. Once opted in, a missing
-		// index is a setup error, not a pass: silently no-opping means the gate
-		// looks green while checking nothing. Fail loudly so the index gets built.
-		if (cfg.libs.length > 0 && !existsSync(join(root, cfg.libNamesPath)))
+		// A repo opts into this gate by listing `libs`; `libs: []` opts out and
+		// has no index to read.
+		if (cfg.libs.length === 0)
+			return { status: 'skip', summary: 'no libs configured (helperCollisions.libs: [])' };
+		// Once opted in, a missing index is a setup error, not a pass: silently
+		// no-opping means the gate looks green while checking nothing. Fail loudly
+		// so the index gets built.
+		if (!existsSync(join(root, cfg.libNamesPath)))
 			return {
 				status: 'fail',
 				summary: `lib-names index missing (${cfg.libNamesPath}) — this gate is checking nothing`,
