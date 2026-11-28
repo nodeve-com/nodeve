@@ -1,5 +1,11 @@
 # @nodeve/checks
 
+## 4.1.1
+
+### Patch Changes
+
+- f2caffe: `helper-collisions`: `libs: []` skips the gate instead of crashing (ENOENT) on the missing lib-names index.
+
 ## 4.1.0
 
 ### Minor Changes
